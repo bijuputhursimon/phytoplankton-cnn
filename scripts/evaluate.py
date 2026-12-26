@@ -50,7 +50,8 @@ def main():
     _, eval_transform = get_transforms(
         augmentations=[], img_shape=cfg["image"]["shape"],
         border=cfg["image"]["border"])
-    _, _, test_loader = make_loaders([], [], test_x, test_y,
+    _, _, test_loader = make_loaders([], [], [], [],
+                                     test_x=test_x, test_y=test_y,
                                      eval_transform=eval_transform,
                                      batch_size=cfg["image"]["batch_size"],
                                      num_workers=cfg["image"]["num_workers"])

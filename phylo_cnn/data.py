@@ -128,11 +128,15 @@ def make_loaders(train_x, train_y, val_x, val_y, test_x=None, test_y=None,
                  train_transform=None, eval_transform=None, batch_size=64,
                  num_workers=0):
     """Create train/val/test DataLoaders."""
-    train_data = ImageDataset(train_x, train_y, train_transform)
-    val_data = ImageDataset(val_x, val_y, eval_transform)
-    train_loader = DataLoader(train_data, batch_size, shuffle=True,
-                              num_workers=num_workers)
-    val_loader = DataLoader(val_data, batch_size, num_workers=num_workers)
+    train_loader = None
+    if len(train_x) > 0:
+        train_data = ImageDataset(train_x, train_y, train_transform)
+        train_loader = DataLoader(train_data, batch_size, shuffle=True,
+                                  num_workers=num_workers)
+    val_loader = None
+    if len(val_x) > 0:
+        val_data = ImageDataset(val_x, val_y, eval_transform)
+        val_loader = DataLoader(val_data, batch_size, num_workers=num_workers)
     test_loader = None
     if test_x is not None:
         test_data = ImageDataset(test_x, test_y, eval_transform)
