@@ -43,6 +43,9 @@ scripts/
     evaluate.py             # test-set evaluation with thresholds
 configs/
     train.ini         # hyperparameters for the quick study
+gui/
+    app.py            # PySide6 desktop GUI wrapping the whole pipeline
+    __main__.py       # launch with: python -m gui
 ```
 
 ## Dataset
@@ -53,7 +56,53 @@ sub-directories with ~63k PNG images. Point `dataset.path` in the config
 (or `--dataset` for the sampling script) at the `labeled_20201020`
 directory.
 
-## Usage
+**Download**: https://doi.org/10.25349/D95W2X (PANGAEA). After
+downloading, extract the archive so you have a folder containing the 50
+class sub-directories (e.g. `labeled_20201020`), and select that folder
+in the GUI or pass it on the command line.
+
+## GUI (recommended for trying it out)
+
+A PySide6 desktop GUI wraps every pipeline step so you can run the full
+workflow without touching the command line.
+
+### Install and launch
+
+```bash
+pip install PySide6
+python -m gui
+```
+
+Run `python -m gui` from the repository root.
+
+### Using the GUI
+
+1. **Dataset** (top of the window): enter or browse to the directory
+   containing the 50 class sub-folders. If no valid directory is set, a
+   clickable download link (https://doi.org/10.25349/D95W2X) is shown
+   with instructions.
+2. **Tab 1 — Sampling**: builds a stratified 60/20/20 train/val/test
+   split of the labeled database and writes a manifest CSV
+   (path/class/label/split). You control how many images per class to
+   sample.
+3. **Tab 2 — Training**: trains the ResNet-18 model on the sampled
+   subset with the paper's 3-step LR schedule and early stopping. Saves
+   `best_state.pth`, `history.csv`, and `classes.json` to the model
+   directory.
+4. **Tab 3 — Thresholds**: runs the trained model over the validation
+   split and picks a per-class probability threshold (max F1) using the
+   paper's ln(1.3) probability smoothing. Saves `thresholds.npy`.
+5. **Tab 4 — Evaluation**: evaluates the model on the held-out test
+   split with the estimated thresholds. Shows weighted-average F1,
+   accuracy on kept images, rejection rate, and a per-class
+   precision/recall/F1 table; writes `results.json`.
+
+Each tab has an inline explanation of what the step does, and all
+training/evaluation output streams into the log pane. Steps must be run
+in order (sampling → training → thresholds → evaluation) with the same
+dataset directory.
+
+## Usage (command line)
 
 ### 1. Sample a subset (quick study)
 
@@ -100,9 +149,10 @@ python scripts/evaluate.py \
 - Python 3.10+
 - torch, torchvision
 - opencv-python, scikit-learn, numpy, pandas, tqdm
+- PySide6 (only for the GUI)
 
 ```bash
-pip install torch torchvision opencv-python scikit-learn numpy pandas tqdm
+pip install torch torchvision opencv-python scikit-learn numpy pandas tqdm PySide6
 ```
 
 ## Notes
