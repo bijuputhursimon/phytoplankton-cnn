@@ -305,7 +305,8 @@ class TrainingTab(PipelineTab):
 
         def task(emit):
             import torch
-            from phylo_cnn.data import stratified_split, oversample, get_transforms, make_loaders
+            from phylo_cnn.data import stratified_split, oversample, make_loaders
+            from phylo_cnn.image import get_transforms
             from phylo_cnn.network import PhyloNet, build_optimizer, LRSchedule
             from phylo_cnn.train import train
 
@@ -401,7 +402,8 @@ class ThresholdTab(PipelineTab):
         def task(emit):
             import numpy as np
             import torch
-            from phylo_cnn.data import stratified_split, get_transforms, make_loaders
+            from phylo_cnn.data import stratified_split, make_loaders
+            from phylo_cnn.image import get_transforms
             from phylo_cnn.network import PhyloNet
             from phylo_cnn.evaluate import predict_probs, find_thresholds
 
@@ -492,7 +494,8 @@ class EvaluationTab(PipelineTab):
         def task(emit):
             import numpy as np
             import torch
-            from phylo_cnn.data import stratified_split, get_transforms, make_loaders
+            from phylo_cnn.data import stratified_split, make_loaders
+            from phylo_cnn.image import get_transforms
             from phylo_cnn.network import PhyloNet
             from phylo_cnn.evaluate import predict_probs, evaluate_with_thresholds
 
