@@ -547,7 +547,7 @@ class EvaluationTab(PipelineTab):
             f"Accuracy on kept: {results['accuracy_kept']:.4f}   |   "
             f"Rejection rate: {results['rejection_rate']:.4f}"
         )
-        per_class = results["report"]  # sklearn dict-of-dicts keyed by class
+        per_class = results["per_class"]  # dict keyed by class name -> precision/recall/f1/support
         self.table.setRowCount(len(per_class))
         for row, (cls, m) in enumerate(sorted(per_class.items())):
             self.table.setItem(row, 0, QTableWidgetItem(str(cls)))
